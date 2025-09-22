@@ -7,4 +7,5 @@ router.post("/employee",UploadImage.single("img"),EmployeeController.CreateEmplo
 router.get("/readAllEmployee",EmployeeController.ReadEmployee)
 router.delete("/deleteemployee/:id",EmployeeController.DeleteEmployee)
 router.put("/updateemployee/:id",UploadImage.single("img"),EmployeeController.Update)
+router.get("/ReadSingleData/:id",EmployeeController.ReadSingleData)
 module.exports=router

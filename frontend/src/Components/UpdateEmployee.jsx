@@ -1,4 +1,8 @@
+import axios from "axios";
+import { useEffect } from "react";
 import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
 
 
 
@@ -7,8 +11,48 @@ const UpdateEmployee = () => {
     const [email,setEmail]=useState("")
     const [Depart,setDepart]=useState("")
     const [position,setPOsition]=useState("")
+    const [salary,SetSalary]=useState("")
     const [DOB,setDOB]=useState("")
     const [image,setImage]=useState(null)
+    const Params=useParams()
+
+    const HandalReadSingleData=()=>{
+      axios.get(`http://localhost:9000/ReadSingleData/${Params.id}`).then((res)=>{
+        setName(res.data[0].name)
+        setEmail(res.data[0].email)
+        setDepart(res.data[0].Depart)
+        setPOsition(res.data[0].position)
+        SetSalary(res.data[0].salary)
+        setDOB(res.data[0].DOB)
+        setImage(res.data[0].setImage)
+      }).catch((error)=>console.log(error))
+    }
+    useEffect(()=>{
+      HandalReadSingleData()
+    },[])
+
+    // update 
+    const Naviagte=useNavigate()
+
+    const formData=new FormData
+
+    formData.append("name",name)
+    formData.append("email",email)
+    formData.append("Depart",Depart)
+    formData.append("position",position)
+    formData.append("DOB",DOB)
+    formData.append("salary",salary)
+    formData.append("img",image)
+
+    const HandalUpdate=(e)=>{
+      e.preventDefault()
+      axios.put(`http://localhost:9000/updateemployee/${Params.id}`,formData,{
+        headers:{"Content-Type":"multipart/form-data"}
+      }).then(()=>{
+        alert("Sucess Update")
+        Naviagte("/allemployee")
+      })
+    }
 
   return (
     <div className="flex">
@@ -48,7 +92,7 @@ const UpdateEmployee = () => {
 
       {/* Form Design */}
       <div className="flex-1 p-8">
-        <h2 className="text-2xl font-bold mb-6">➕ Add New Employee</h2>
+        <h2 className="text-2xl font-bold mb-6">UPdate Form</h2>
         <form className="bg-white shadow-md rounded-lg p-6 space-y-4">
           <input value={name} onChange={(e)=> setName(e.target.value)}
             type="text"
@@ -70,13 +114,18 @@ const UpdateEmployee = () => {
             placeholder="Position"
             className="w-full border p-2 rounded"
           />
+            <input value={salary} onChange={(e)=> SetSalary(e.target.value)}
+            type="number"
+            placeholder="Salary"
+            className="w-full border p-2 rounded"
+          />
           <input value={DOB} onChange={(e)=> setDOB(e.target.value)} type="date" className="w-full border p-2 rounded" />
           <input onChange={(e)=> setImage(e.target.files[0])}
             type="file"
             accept="image/*"
             className="w-full border p-2 rounded"
           />
-          <button 
+          <button onClick={HandalUpdate}
             type="button"
             className="bg-sky-600 text-white px-4 py-2 rounded hover:bg-sky-700"
           >

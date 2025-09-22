@@ -8,6 +8,7 @@ const AddEmployee = () => {
     const [Depart,setDepart]=useState("")
     const [position,setPOsition]=useState("")
     const [DOB,setDOB]=useState("")
+    const [salary,SetSalary]=useState("")
     const [image,setImage]=useState(null)
 
     const navigate=useNavigate()
@@ -19,6 +20,7 @@ const AddEmployee = () => {
     formData.append("Depart",Depart)
     formData.append("position",position)
     formData.append("DOB",DOB)
+    formData.append("salary",salary)
     formData.append("img",image)
 
     const HandalData=()=>{
@@ -87,6 +89,11 @@ const AddEmployee = () => {
           <input value={position} onChange={(e)=> setPOsition(e.target.value)}
             type="text"
             placeholder="Position"
+            className="w-full border p-2 rounded"
+          />
+            <input value={salary} onChange={(e)=> SetSalary(e.target.value)}
+            type="number"
+            placeholder="Salary"
             className="w-full border p-2 rounded"
           />
           <input value={DOB} onChange={(e)=> setDOB(e.target.value)} type="date" className="w-full border p-2 rounded" />

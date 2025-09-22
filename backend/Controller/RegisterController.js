@@ -50,7 +50,7 @@ if(!checkPassword){
         // login sucess
         res.status(200).json({Message:"Login Sucess",
             Register:CheckEmail})
-
+ 
         
     } catch (error) {
         res.status(500).json({Message:"Server error"})

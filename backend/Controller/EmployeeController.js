@@ -3,13 +3,14 @@ const EmployeeModel=require("../models/EmplyeeModel")
 
 const CreateEmployee = async (req, res) => {
   try {
-    const { name, email, Depart, position, DOB } = req.body;
+    const { name, email, Depart, position,salary, DOB } = req.body;
 
     const NewEmployee = new EmployeeModel({
       name,
       email,
       Depart,
       position,
+      salary,
       DOB,
       imgage: req.file ? req.file.filename : null, // handle if no file
     });
@@ -33,7 +34,7 @@ const ReadEmployee=async (req,res)=>{
 // update
 const Update = async (req, res) => {
   try {
-    const { name, email, Depart, position, DOB } = req.body;
+    const { name, email, Depart, position,salary, DOB } = req.body;
 
     const result = await EmployeeModel.updateOne(
       { _id: req.params.id },
@@ -43,6 +44,7 @@ const Update = async (req, res) => {
           email,
           Depart,
           position,
+          salary,
           DOB,
           imgage: req.file ? req.file.filename : undefined,
         },
@@ -56,6 +58,14 @@ const Update = async (req, res) => {
   }
 };
 
+// Read Single
+const ReadSingleData=async (req,res)=>{
+  const NewSingleReadData=await EmployeeModel.find({_id:req.params.id})
+  if(NewSingleReadData){
+    res.send(NewSingleReadData)
+  }
+}
+
 // Delete
 
 const DeleteEmployee=async (req,res)=>{
@@ -65,4 +75,4 @@ const DeleteEmployee=async (req,res)=>{
   }
 }
 
-module.exports={CreateEmployee,ReadEmployee,DeleteEmployee,Update}
+module.exports={CreateEmployee,ReadEmployee,DeleteEmployee,Update,ReadSingleData}

@@ -6,6 +6,7 @@ const EmployeeSchema=mango.Schema({
     Depart:{type:String, required:true},
     position:{type:String, required:true},
     DOB:{type:String, required:true},
+    salary:{type:Number, required:true},
     imgage:{type:String, required:true},
 })
 
